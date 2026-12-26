@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { projects, services, site, spaces, stages, whatsappLink } from './site.js'
 import Work from './Work.jsx'
 import ProjectDialog from './ProjectDialog.jsx'
@@ -29,14 +29,50 @@ export default function App() {
 }
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const header = useRef(null)
+  const toggle = useRef(null)
+  const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      toggle.current?.focus()
+    }
+    const onPointerDown = (e) => {
+      if (!header.current?.contains(e.target)) setMenuOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
+  }, [menuOpen])
+
   return (
-    <header className="header">
-      <a className="brand" href="#top">{site.brand}</a>
-      <nav aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#about" className="wide-only">About</a>
-        <a href="#services" className="wide-only">Services</a>
-        <a href="#contact">Contact</a>
+    <header className="header" ref={header}>
+      <a className="brand" href="#top" onClick={closeMenu}>{site.brand}</a>
+      <button
+        ref={toggle}
+        type="button"
+        className="menu-toggle"
+        aria-label="Menu"
+        aria-expanded={menuOpen}
+        aria-controls="main-nav"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+          <path d={menuOpen ? 'M5 5l14 14M19 5L5 19' : 'M3 6h18M3 12h18M3 18h18'} />
+        </svg>
+      </button>
+      <nav id="main-nav" aria-label="Main" className={menuOpen ? 'open' : undefined}>
+        <a href="#work" onClick={closeMenu}>Work</a>
+        <a href="#about" onClick={closeMenu}>About</a>
+        <a href="#services" onClick={closeMenu}>Services</a>
+        <a href="#contact" onClick={closeMenu}>Contact</a>
       </nav>
       <a
         className="header-chat"

@@ -2,6 +2,7 @@
   --plaster: #f0f1ed;
   --ink: #20241f;
   --emerald: #1f4a3c;
+  --bar: #171a17;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --section: clamp(5rem, 11vw, 10rem);
   --header: 4.5rem;
@@ -71,13 +72,15 @@ p { max-width: 36rem; text-wrap: pretty; }
   gap: clamp(1.25rem, 3vw, 2.5rem);
   height: var(--header);
   padding: 0 var(--gutter);
-  background: var(--plaster);
+  background: var(--bar);
+  color: var(--plaster);
 }
 .brand { margin-right: auto; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; }
 .header nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
 .header nav a { padding: 0.6rem 0; }
 .header nav a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
-.header-chat { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: var(--emerald); font-weight: 600; }
+.header-chat { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 600; }
+.menu-toggle { display: none; }
 
 /* Hero: copy beside the whole photo, sized so the photo always fits the screen */
 .hero {
@@ -161,9 +164,23 @@ p { max-width: 36rem; text-wrap: pretty; }
 .footer li span { margin-left: 0.4rem; color: #5b6259; }
 
 @media (max-width: 800px) {
-  .wide-only, .header-chat span { display: none; }
+  .header-chat span { display: none; }
   .brand { max-width: 9rem; font-size: 1.1rem; line-height: 1.15; white-space: normal; }
-  .header-chat { min-width: 2.75rem; justify-content: flex-end; }
+  .header { gap: 0.5rem; }
+  .header-chat { min-width: 2.75rem; justify-content: center; }
+  .menu-toggle { display: grid; place-items: center; order: 1; width: 2.75rem; height: 2.75rem; margin-right: -0.55rem; }
+  .header nav { display: none; }
+  .header nav.open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 0;
+    padding: 0.5rem var(--gutter) 1.5rem;
+    background: var(--bar);
+  }
+  .header nav a { padding: 0.75rem 0; font-size: 1.35rem; }
   .header-chat svg { width: 24px; height: 24px; }
   .hero, .work, .work-caption, .project-intro, .about, .services, .services dl, .project-photos, .contact, .footer { grid-template-columns: minmax(0, 1fr); }
   .work-index { position: static; }
