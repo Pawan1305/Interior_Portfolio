@@ -92,7 +92,7 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero-copy">
-        <h1>Media walls, wardrobes and fitted interiors.</h1>
+        <h1>Complete interiors for every room in your home.</h1>
         <div className="hero-side">
           <p>
             {site.brand} is based in {site.location}, and works on homes
