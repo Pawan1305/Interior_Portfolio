@@ -16,9 +16,14 @@ export const site = {
   // Optional. Shown in the footer once filled in, e.g. 'Monday to Saturday, 9am to 6pm'.
   hours: '',
 
-  // Optional. Shown in the footer once filled in, e.g.
-  // { name: 'Instagram', handle: '@yourhandle', url: 'https://www.instagram.com/yourhandle' },
-  socials: [],
+  // Optional. Shown in the footer once filled in.
+  email: 'mrguruinteriors07@gmail.com',
+
+  // Optional. Shown in the footer.
+  socials: [
+    { name: 'Instagram', handle: '@abhideep07', url: 'https://www.instagram.com/abhideep07' },
+    { name: 'TikTok', handle: '@abhideep007', url: 'https://www.tiktok.com/@abhideep007' },
+  ],
 }
 
 // wall: the colour the page turns while this project is on screen.

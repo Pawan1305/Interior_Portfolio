@@ -199,8 +199,15 @@ function Footer() {
   return (
     <footer className="footer">
       <p className="footer-brand">{site.brand}</p>
-      {site.socials.length > 0 && (
+      {(site.email || site.socials.length > 0) && (
         <ul>
+          {site.email && (
+            <li>
+              <a href={`mailto:${site.email}`}>
+                Email <span>{site.email}</span>
+              </a>
+            </li>
+          )}
           {site.socials.map((s) => (
             <li key={s.name}>
               <a href={s.url} target="_blank" rel="noreferrer">
