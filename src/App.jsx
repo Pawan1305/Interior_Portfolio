@@ -199,8 +199,15 @@ function Footer() {
   return (
     <footer className="footer">
       <p className="footer-brand">{site.brand}</p>
-      {(site.email || site.socials.length > 0) && (
+      {(site.phone || site.email || site.socials.length > 0) && (
         <ul>
+          {site.phone && (
+            <li>
+              <a href={`tel:${site.phone.replace(/\s/g, '')}`}>
+                Call <span>{site.phone}</span>
+              </a>
+            </li>
+          )}
           {site.email && (
             <li>
               <a href={`mailto:${site.email}`}>

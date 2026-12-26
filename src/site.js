@@ -5,10 +5,13 @@
 export const site = {
   brand: 'Mr Guru Interior & Design',
 
-  // TODO: replace with the real number, or every WhatsApp button leads nowhere.
+  // Used by every WhatsApp button.
   // Country code + number, digits only. No "+", spaces or dashes.
   // UK example: 07123 456789 becomes 447123456789.
-  whatsapp: '000000000000',
+  whatsapp: '447563894184',
+
+  // Optional. Shown in the footer as a tap-to-call link.
+  phone: '+44 7563 894184',
 
   location: 'West Bromwich, Birmingham',
   area: 'Covering all of the UK',
