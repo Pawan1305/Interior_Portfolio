@@ -5,7 +5,7 @@ import './styles.css'
 import App from './App.jsx'
 import { site } from './site.js'
 
-document.title = `${site.brand} | Interior Design`
+document.title = `${site.brand} | Fitted Interiors, Birmingham`
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

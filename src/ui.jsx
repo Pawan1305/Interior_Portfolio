@@ -1,6 +1,6 @@
 import { whatsappLink } from './site.js'
 
-export function Photo({ name, alt, sizes, priority = false }) {
+export function Photo({ name, alt, sizes, wide = false, position, priority = false }) {
   const base = `${import.meta.env.BASE_URL}images/${name}`
   return (
     <img
@@ -8,6 +8,8 @@ export function Photo({ name, alt, sizes, priority = false }) {
       srcSet={`${base}-small.jpg 900w, ${base}.jpg 1800w`}
       sizes={sizes}
       alt={alt}
+      className={wide ? 'wide' : undefined}
+      style={position && { objectPosition: position }}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}
     />

@@ -8,13 +8,12 @@ React + Vite, frontend only. Enquiries open WhatsApp with a prefilled message.
 
 ## Make it yours
 
-Edit `src/site.js`: brand name, WhatsApp number, city, social links, projects
+Edit `src/site.js`: brand name, WhatsApp number, location, social links, projects
 and services. The headline and About text are in `src/App.jsx`, and the page
 description is in `index.html`.
 
-Replace the photos in `public/images`. Keep the same file names, or add new ones
-and reference them in `src/site.js`. Each photo needs `name.jpg` (about 1800px
-wide) and `name-small.jpg` (about 900px wide).
+Photos are in `public/images`, named by project. To add one, save `name.jpg` and
+a 900px-wide `name-small.jpg`, then reference `name` in `src/site.js`. Set
+`wide: true` on landscape photos.
 
-The current photos are stand-ins from Unsplash. Replace them with your own
-projects before publishing.
+Before publishing, set the real WhatsApp number in `src/site.js`.

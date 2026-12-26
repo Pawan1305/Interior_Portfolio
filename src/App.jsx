@@ -56,19 +56,19 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero-copy">
-        <h1>Homes designed around the people in them.</h1>
+        <h1>Media walls, wardrobes and fitted interiors.</h1>
         <div className="hero-side">
           <p>
-            {site.brand} designs calm, characterful interiors for homes and
-            workplaces in {site.location} and beyond.
+            {site.brand} is based in {site.location}, and works on homes
+            across the whole of the UK.
           </p>
           <WhatsAppLink message={HELLO}>Start a conversation</WhatsAppLink>
         </div>
       </div>
       <Photo
-        name="hero"
-        alt="Living room with a long grey sofa, timber window frames and garden views"
-        sizes="100vw"
+        name="marble-1"
+        alt="Media wall with blue backlighting, a flame-effect fire and lit shelving either side"
+        sizes="(max-width: 800px) 100vw, 60vw"
         priority
       />
     </section>
@@ -79,20 +79,20 @@ function About() {
   return (
     <section className="about" id="about">
       <Photo
-        name="about"
-        alt="Entrance hall with a timber ceiling, round mirror and herringbone floor"
+        name="marble-3"
+        alt="Alcove fitted with marble-effect shelves, drawers and vertical light strips"
         sizes="(max-width: 800px) 100vw, 42vw"
       />
       <div>
-        <h2>A good room starts with a long conversation.</h2>
+        <h2>Built to fit the room you have.</h2>
         <p>
-          Before any drawings, we ask how you spend a Sunday, where the bags get
-          dropped and which chair everyone fights over. The answers shape the plan.
+          Alcoves, sloping stairs, chimney breasts and narrow hallways are where
+          fitted furniture earns its place. We plan each piece around the space
+          and what you need to keep in it.
         </p>
         <p>
-          From there it is a small, hands-on process: a layout you can walk
-          through, materials you can hold, and one person to call until the last
-          lamp is in place.
+          We are based in {site.location}, and we travel to projects
+          anywhere in the UK.
         </p>
       </div>
     </section>
@@ -163,19 +163,22 @@ function Footer() {
   return (
     <footer className="footer">
       <p className="footer-brand">{site.brand}</p>
-      <ul>
-        {site.socials.map((s) => (
-          <li key={s.name}>
-            <a href={s.url} target="_blank" rel="noreferrer">
-              {s.name} <span>{s.handle}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      {site.socials.length > 0 && (
+        <ul>
+          {site.socials.map((s) => (
+            <li key={s.name}>
+              <a href={s.url} target="_blank" rel="noreferrer">
+                {s.name} <span>{s.handle}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       <p>
         {site.location}
         <br />
-        {site.hours}
+        {site.area}
+        {site.hours && <><br />{site.hours}</>}
       </p>
       <p>© {new Date().getFullYear()} {site.brand}</p>
     </footer>

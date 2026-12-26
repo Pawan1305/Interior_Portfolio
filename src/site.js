@@ -1,128 +1,178 @@
 // Everything you need to personalise lives in this file.
-// Photos live in public/images. Each photo has two sizes: name.jpg (about
-// 1800px wide) and name-small.jpg (about 900px wide).
+// Photos live in public/images. Each photo has two sizes: name.jpg (the
+// original) and name-small.jpg (900px wide).
 
 export const site = {
-  brand: 'Your Brand',
+  brand: 'Mr Guru Interior & Design',
 
+  // TODO: replace with the real number, or every WhatsApp button leads nowhere.
   // Country code + number, digits only. No "+", spaces or dashes.
+  // UK example: 07123 456789 becomes 447123456789.
   whatsapp: '000000000000',
 
-  location: 'Your City',
-  hours: 'Monday to Saturday, 10am to 7pm',
+  location: 'West Bromwich, Birmingham',
+  area: 'Covering all of the UK',
 
-  socials: [
-    { name: 'Instagram', handle: '@yourhandle', url: 'https://www.instagram.com/yourhandle' },
-    { name: 'Pinterest', handle: '@yourhandle', url: 'https://www.pinterest.com/yourhandle' },
-    { name: 'Facebook', handle: '/yourpage', url: 'https://www.facebook.com/yourpage' },
-  ],
+  // Optional. Shown in the footer once filled in, e.g. 'Monday to Saturday, 9am to 6pm'.
+  hours: '',
+
+  // Optional. Shown in the footer once filled in, e.g.
+  // { name: 'Instagram', handle: '@yourhandle', url: 'https://www.instagram.com/yourhandle' },
+  socials: [],
 }
 
 // wall: the colour the page turns while this project is on screen.
 // text: 'dark' on pale walls, 'light' on deep ones.
+// images: the first one is the cover. wide: true for landscape photos.
+// position: which part of the cover to keep when it is cropped (optional).
 export const projects = [
   {
-    id: 'living',
-    title: 'Sunlit living room',
-    meta: 'Location, year',
-    wall: '#ddd0bd',
-    text: 'dark',
-    summary:
-      'Tan leather, pale oak and a gallery wall, arranged to follow the afternoon sun across the room.',
-    images: [
-      { name: 'living-1', alt: 'Living room with a tan leather sofa and a grid of framed photographs' },
-      { name: 'living-2', alt: 'Cream sectional sofa beside a wall of collected frames' },
-    ],
-  },
-  {
-    id: 'dining',
-    title: 'Emerald dining room',
-    meta: 'Location, year',
-    wall: '#1f4a3c',
+    id: 'marble',
+    title: 'Marble and slat media wall',
+    meta: 'Living room',
+    wall: '#2b2e3d',
     text: 'light',
     summary:
-      'Green velvet chairs set the tone. The rest of the room stays pale so the table is what you notice.',
+      'Marble-effect panels frame the TV and fire, with lit shelving on both sides and colour-changing light behind the slats.',
     images: [
-      { name: 'dining-1', alt: 'Dining table with emerald velvet chairs and a round mirror' },
-      { name: 'dining-2', alt: 'Round dining table with ochre chairs against blue patterned wallpaper' },
+      { name: 'marble-2', alt: 'Media wall seen from the side, with pink backlighting, a flame-effect fire and lit shelves of plants', wide: true },
+      { name: 'marble-1', alt: 'Media wall with blue backlighting, a marble-effect TV surround and lit shelving either side', wide: true },
+      { name: 'marble-3', alt: 'Alcove with marble-effect shelves and drawers in front of lit dark slats' },
     ],
   },
   {
-    id: 'kitchen',
-    title: 'Oak island kitchen',
-    meta: 'Location, year',
-    wall: '#dcc3a3',
+    id: 'slate',
+    title: 'Slate lounge with half-moon mirror',
+    meta: 'Open-plan living room',
+    wall: '#c9c8c4',
     text: 'dark',
     summary:
-      'One long stone island for cooking, homework and late dinners, with oak storage running behind it.',
+      'Grey slats run around the room, linking a floating fire unit to a backlit half-moon mirror between two shelving towers.',
     images: [
-      { name: 'kitchen-1', alt: 'Kitchen with a stone island, oak stools and black pendant lights' },
-      { name: 'kitchen-2', alt: 'Open living space leading through to the kitchen' },
+      { name: 'slate-1', alt: 'Open-plan room with lit shelving towers, a half-moon mirror and a slatted media wall', wide: true },
+      { name: 'slate-2', alt: 'Slatted media wall with vertical light strips above a floating marble-effect fire unit', wide: true },
+      { name: 'slate-3', alt: 'Backlit half-moon mirror on grey slats between two lit shelving towers' },
     ],
   },
   {
-    id: 'bedroom',
-    title: 'Charcoal bedroom',
-    meta: 'Location, year',
-    wall: '#37373b',
+    id: 'media',
+    title: 'Media walls',
+    meta: 'Living rooms',
+    wall: '#d8cbb8',
+    text: 'dark',
+    summary:
+      'Different rooms, different finishes: timber slats, concrete-effect doors, marble-effect panels and plain white.',
+    images: [
+      { name: 'media-1', alt: 'Timber slat media wall with dark shelving towers and a built-in fire', wide: true },
+      { name: 'media-2', alt: 'Grey slatted wall with purple backlighting above a floating concrete-effect cabinet', wide: true },
+      { name: 'media-3', alt: 'Grey slatted media wall with marble-effect cabinets and a corner shelving tower', wide: true },
+      { name: 'media-4', alt: 'White media wall with rainbow backlighting and lit display shelves', wide: true },
+      { name: 'media-5', alt: 'Media wall with blue ceiling light, a red fire and a matching marble-effect coffee table' },
+      { name: 'media-6', alt: 'White marble-effect media wall with a long fire and a grey shelving tower' },
+    ],
+  },
+  {
+    id: 'stairs',
+    title: 'Bar under the stairs',
+    meta: 'Hallway',
+    wall: '#4a3228',
     text: 'light',
     summary:
-      'A dark wall behind the bed, soft upholstery in front of it, and brass where the light lands.',
+      'The space under the staircase, fitted with a drinks fridge, lit glass shelves and a wine rack that follows the slope. A tall cabinet with a lit feather panel stands nearby.',
     images: [
-      { name: 'bedroom-1', alt: 'Bedroom with a charcoal wall, channelled bed and brass ceiling light' },
-      { name: 'bedroom-2', alt: 'Quiet grey bedroom opening on to trees' },
+      { name: 'stairs-1', alt: 'Wood-effect bar under a staircase with a drinks fridge, lit shelves and wine rack', position: '50% 68%' },
+      { name: 'stairs-2', alt: 'Front view of the under-stairs bar with hanging glasses and a wine rack' },
+      { name: 'stairs-3', alt: 'Under-stairs bar in the hallway before it was stocked' },
+      { name: 'stairs-4', alt: 'Tall cabinet with smoked glass doors and a glowing feather design inside' },
+      { name: 'stairs-5', alt: 'The same cabinet with its doors open, showing the lit feather panel' },
     ],
   },
   {
-    id: 'lounge',
-    title: 'Sage garden lounge',
-    meta: 'Location, year',
-    wall: '#b3b79f',
+    id: 'walnut',
+    title: 'Wood-tone bedrooms',
+    meta: 'Bedroom furniture',
+    wall: '#d9bfae',
     text: 'dark',
     summary:
-      'Sage walls and cane furniture that make the planting feel like part of the room.',
+      'Mirrored sliding wardrobes, desks, dressing tables and drawers, all in one warm wood-effect finish with dark frames.',
     images: [
-      { name: 'lounge-1', alt: 'Sage green wall with a round mirror, cane sideboard and tall plants' },
-      { name: 'lounge-2', alt: 'Lounge with woven pendant lights and a patterned rug' },
-      { name: 'lounge-3', alt: 'Bedroom with hanging plants and botanical prints' },
+      { name: 'walnut-1', alt: 'Bedroom with a fitted desk, overhead cupboards and a lit sliding wardrobe', wide: true },
+      { name: 'walnut-2', alt: 'Three-door mirrored sliding wardrobe beside a fitted desk', wide: true },
+      { name: 'walnut-3', alt: 'Three-door sliding wardrobe with mirrored centre panels', wide: true },
+      { name: 'walnut-4', alt: 'Dressing table with a backlit half-moon mirror and tall cupboard' },
+      { name: 'walnut-5', alt: 'Dressing table with slatted panelling and a half-moon mirror in daylight' },
+      { name: 'walnut-6', alt: 'Two-door sliding wardrobe with a light strip along the top' },
+      { name: 'walnut-7', alt: 'Two-door mirrored sliding wardrobe in daylight' },
+      { name: 'walnut-8', alt: 'Pair of matching three-drawer chests' },
     ],
   },
   {
-    id: 'office',
-    title: 'Birch studio office',
-    meta: 'Location, year',
-    wall: '#ebc9b4',
+    id: 'bed',
+    title: 'Beds with built-in storage',
+    meta: 'Bedroom',
+    wall: '#4b4c50',
+    text: 'light',
+    summary:
+      'Wardrobes and cupboards built around the bed, with a lift-up base that opens to storage underneath.',
+    images: [
+      { name: 'bed-1', alt: 'Lift-up bed base open to show storage, surrounded by fitted wardrobes', position: '50% 72%' },
+      { name: 'bed-2', alt: 'Fitted wardrobes and overhead cupboards around a bed base with bedside drawers' },
+      { name: 'bed-3', alt: 'Brown upholstered headboard with gold trims, set into wood-effect units', wide: true },
+    ],
+  },
+  {
+    id: 'wardrobe',
+    title: 'Fitted wardrobes',
+    meta: 'Bedroom',
+    wall: '#b9bcba',
     text: 'dark',
     summary:
-      'Birch-framed meeting rooms and soft seating for a team that prefers sofas to boardrooms.',
+      'Sliding or hinged, mirrored or gloss, fitted to the wall they stand on.',
     images: [
-      { name: 'office-1', alt: 'Bright office lounge with birch partitions and an oversized lamp' },
-      { name: 'office-2', alt: 'Dark blue office corridor with open shelving' },
+      { name: 'wardrobe-1', alt: 'Wall-to-wall charcoal sliding wardrobe with two mirrored doors', wide: true },
+      { name: 'wardrobe-2', alt: 'Oak-effect and mirror sliding wardrobe with open shelves at the end' },
+      { name: 'wardrobe-4', alt: 'Grey gloss hinged wardrobe with a white surround' },
+      { name: 'wardrobe-3', alt: 'Oak-effect two-drawer bedside unit with black handles' },
+    ],
+  },
+  {
+    id: 'vanity',
+    title: 'Vanities and hallways',
+    meta: 'Small spaces',
+    wall: '#dfe0dc',
+    text: 'dark',
+    summary:
+      'Dressing tables, lit mirrors and shoe storage for corners and hallways that usually go to waste.',
+    images: [
+      { name: 'vanity-1', alt: 'White and grey corner dressing table with a curved backlit mirror', position: '50% 45%' },
+      { name: 'vanity-2', alt: 'Floating grey gloss dressing table in an alcove with a round backlit mirror' },
+      { name: 'vanity-3', alt: 'Hallway half-moon mirror with slats and two vertical light strips' },
+      { name: 'vanity-4', alt: 'Porch bench with a padded seat and shoe storage inside' },
     ],
   },
 ]
 
 export const services = [
   {
-    title: 'Full home interiors',
-    text: 'Layout, materials, lighting and furniture for the whole house, taken from first sketch to handover.',
+    title: 'Media walls',
+    text: 'TV walls with built-in fires, slatted panels, shelving and lighting, planned around your room.',
   },
   {
-    title: 'Single rooms',
-    text: 'A kitchen, bedroom or living room redesigned on its own, planned to sit well with the rooms around it.',
+    title: 'Fitted wardrobes',
+    text: 'Sliding or hinged doors, with mirrors, gloss or wood-effect finishes.',
   },
   {
-    title: 'Workplaces and shops',
-    text: 'Offices, studios, cafes and stores designed around how people move through them.',
+    title: 'Bedroom furniture',
+    text: 'Storage beds, overhead cupboards, dressing tables, desks and drawers that match.',
   },
   {
-    title: 'Styling and furnishing',
-    text: 'Furniture, fabric, art and lighting chosen for a space that is already built.',
+    title: 'Stairs, hallways and alcoves',
+    text: 'Under-stairs bars, shoe storage, lit mirrors and shelving for awkward spaces.',
   },
 ]
 
 // Options in the WhatsApp message builder.
-export const spaces = ['Full home', 'Living room', 'Kitchen', 'Bedroom', 'Office or shop', 'Something else']
+export const spaces = ['Media wall', 'Fitted wardrobe', 'Bedroom furniture', 'Under the stairs', 'Dressing table', 'Something else']
 export const stages = ['Just exploring', 'Ready to start', 'Already building']
 
 export const whatsappLink = (message) =>

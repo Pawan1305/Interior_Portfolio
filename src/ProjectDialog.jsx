@@ -39,7 +39,7 @@ export default function ProjectDialog({ project, onClose }) {
       </div>
       <div className="project-photos">
         {project.images.map((img) => (
-          <Photo key={img.name} {...img} sizes="100vw" />
+          <Photo key={img.name} {...img} sizes={img.wide ? '100vw' : '(max-width: 800px) 100vw, 50vw'} />
         ))}
       </div>
     </dialog>
