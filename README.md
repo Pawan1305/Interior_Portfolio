@@ -1,17 +1,45 @@
-# Interior portfolio
+# Mr Guru Interior & Design
 
-React + Vite, frontend only. Enquiries open WhatsApp with a prefilled message.
+The portfolio website for Mr Guru Interior & Design, an interior fitting
+business based in West Bromwich, Birmingham and serving customers across the
+UK.
 
-    npm install
-    npm run dev      # local preview
-    npm run build    # static site in dist/, host anywhere
+The site showcases media walls, fitted wardrobes, bedroom furniture,
+under-stairs projects, dressing tables and other made-to-measure interiors.
+Visitors can browse completed projects and start an enquiry through WhatsApp.
 
-## Make it yours
+## Technology
 
-Edit `src/site.js`: brand name, WhatsApp and phone numbers, location, social links, projects
-and services. The headline and About text are in `src/App.jsx`, and the page
-description is in `index.html`.
+- React
+- Vite
+- Plain CSS
+- Responsive, accessible frontend
 
-Photos are in `public/images`, named by project. To add one, save `name.jpg` and
-a 900px-wide `name-small.jpg`, then reference `name` in `src/site.js`. Set
-`wide: true` on landscape photos.
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL shown by Vite in your browser.
+
+## Build for production
+
+```bash
+npm run build
+npm run preview
+```
+
+The production files are generated in `dist/` and can be hosted as a static
+website.
+
+## Updating the website
+
+- Update the business details, WhatsApp number, social links, projects and
+  services in [`src/site.js`](src/site.js).
+- Update page content and layout in [`src/App.jsx`](src/App.jsx).
+- Update the browser title and search description in [`index.html`](index.html).
+- Add project photos to [`public/images`](public/images). Each photo should
+  have a full-size `name.jpg` and a `name-small.jpg` version, then be referenced
+  by name in `src/site.js`.
